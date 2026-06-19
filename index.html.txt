@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Məlumat Toplanması Razılığı</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; margin: 0; }
+        .modal { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; max-width: 400px; }
+        button { padding: 10px 20px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .accept { background: #28a745; color: white; }
+        .decline { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="modal" id="consentModal">
+    <h3>Məlumatların Toplanması Razılığı</h3>
+    <p>Xidmət keyfiyyətini artırmaq üçün cihaz və məkan məlumatlarınızın toplanmasına icazə verirsinizmi?</p>
+    <button class="accept" onclick="acceptPrivacy()">Razıyam</button>
+    <button class="decline" onclick="declinePrivacy()">İmtina Et</button>
+</div>
+
+<script>
+function acceptPrivacy() {
+    // 1. Cihaz və Brauzer Məlumatının Toplanması (User-Agent)
+    const deviceData = navigator.userAgent;
+    console.log("Cihaz Məlumatı:", deviceData);
+
+    // 2. Məkan Məlumatının Toplanması (Geolocation API)
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+                alert(`Razılıq alındı!\nMəkan: ${latitude}, ${longitude}\nCihaz: ${deviceData}`);
+                
+                // QEYD: Burada toplanan məlumatları 'fetch' funksiyası ilə öz serverinizə və ya verilənlər bazanıza göndərməlisiniz.
+            },
+            (error) => {
+                alert("Məkan icazəsi brauzer tərəfindən rədd edildi.");
+            }
+        );
+    } else {
+        alert("Brauzeriniz məkan funksiyasını dəstəkləmir.");
+    }
+}
+
+function declinePrivacy() {
+    alert("İmtina etdiniz. Məlumatlar toplanmadı.");
+    document.getElementById("consentModal").innerHTML = "<h3>Təşəkkürlər</h3><p>Məlumatlarınız toplanmadı.</p>";
+}
+</script>
+
+</body>
+</html>
